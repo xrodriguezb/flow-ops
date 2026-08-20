@@ -34,14 +34,14 @@ it('rejects invalid credentials', function () {
         'password' => 'wrong-password',
     ]);
 
-    $response->assertUnprocessable()->assertJsonValidationErrors('email');
+    $response->assertUnprocessable()->assertJsonValidationErrors('email', 'error.details');
     $this->assertGuest();
 });
 
 it('requires an email and password', function () {
     $response = $this->postJson('/login', []);
 
-    $response->assertUnprocessable()->assertJsonValidationErrors(['email', 'password']);
+    $response->assertUnprocessable()->assertJsonValidationErrors(['email', 'password'], 'error.details');
 });
 
 it('logs out an authenticated user', function () {
