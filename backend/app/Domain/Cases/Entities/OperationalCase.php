@@ -32,7 +32,7 @@ use Carbon\CarbonImmutable;
  */
 final class OperationalCase
 {
-    /** @var list<object> */
+    /** @var list<CaseCreated|CaseAssigned|CaseStarted|CaseEscalated|CaseResolved|CaseReopened|CaseClosed|CaseSlaBreached> */
     private array $recordedEvents = [];
 
     private function __construct(
@@ -42,6 +42,7 @@ final class OperationalCase
         private CaseStatus $status,
         private readonly CasePriority $priority,
         private ?UserId $assigneeId,
+        private readonly UserId $createdBy,
         private readonly CarbonImmutable $createdAt,
         private CaseSla $sla,
         private ?string $resolution = null,
@@ -65,6 +66,7 @@ final class OperationalCase
             status: CaseStatus::PendingReview,
             priority: $priority,
             assigneeId: null,
+            createdBy: $createdBy,
             createdAt: $now,
             sla: new CaseSla($priority, $now),
         );
@@ -85,6 +87,7 @@ final class OperationalCase
         CaseStatus $status,
         CasePriority $priority,
         ?UserId $assigneeId,
+        UserId $createdBy,
         CarbonImmutable $createdAt,
         ?CarbonImmutable $slaBreachedAt,
         ?string $resolution,
@@ -99,6 +102,7 @@ final class OperationalCase
             status: $status,
             priority: $priority,
             assigneeId: $assigneeId,
+            createdBy: $createdBy,
             createdAt: $createdAt,
             sla: new CaseSla($priority, $createdAt, $slaBreachedAt),
             resolution: $resolution,
@@ -216,7 +220,7 @@ final class OperationalCase
     }
 
     /**
-     * @return list<object>
+     * @return list<CaseCreated|CaseAssigned|CaseStarted|CaseEscalated|CaseResolved|CaseReopened|CaseClosed|CaseSlaBreached>
      */
     public function pullRecordedEvents(): array
     {
@@ -254,6 +258,11 @@ final class OperationalCase
     public function assigneeId(): ?UserId
     {
         return $this->assigneeId;
+    }
+
+    public function createdBy(): UserId
+    {
+        return $this->createdBy;
     }
 
     public function createdAt(): CarbonImmutable
