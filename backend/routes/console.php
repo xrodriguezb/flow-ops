@@ -17,3 +17,7 @@ Schedule::command('cases:detect-sla-breaches')
     ->everyFiveMinutes()
     ->withoutOverlapping()
     ->onOneServer();
+
+Schedule::command('exports:clean-expired')
+    ->daily()
+    ->onOneServer();

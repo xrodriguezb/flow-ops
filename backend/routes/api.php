@@ -10,6 +10,7 @@ use App\Interfaces\Http\Controllers\Cases\ReopenCaseController;
 use App\Interfaces\Http\Controllers\Cases\ResolveCaseController;
 use App\Interfaces\Http\Controllers\Cases\StartCaseController;
 use App\Interfaces\Http\Controllers\CurrentUserController;
+use App\Interfaces\Http\Controllers\Exports\CaseExportController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->prefix('v1')->name('api.v1.')->group(function (): void {
@@ -28,4 +29,12 @@ Route::middleware('auth:sanctum')->prefix('v1')->name('api.v1.')->group(function
 
     Route::get('/cases/{case}/activity', [CaseActivityController::class, 'index'])->name('cases.activity');
     Route::post('/cases/{case}/comments', [CaseCommentController::class, 'store'])->name('cases.comments.store');
+
+    Route::get('/case-exports', [CaseExportController::class, 'index'])->name('case-exports.index');
+    Route::post('/case-exports', [CaseExportController::class, 'store'])
+        ->middleware('throttle:exports')
+        ->name('case-exports.store');
+    Route::get('/case-exports/{caseExport}', [CaseExportController::class, 'show'])->name('case-exports.show');
+    Route::get('/case-exports/{caseExport}/download', [CaseExportController::class, 'download'])
+        ->name('case-exports.download');
 });
