@@ -30,6 +30,7 @@ Route::middleware('auth:sanctum')->prefix('v1')->name('api.v1.')->group(function
     Route::post('/cases/{case}/close', CloseCaseController::class)->name('cases.close');
 
     Route::get('/cases/{case}/activity', [CaseActivityController::class, 'index'])->name('cases.activity');
+    Route::get('/cases/{case}/comments', [CaseCommentController::class, 'index'])->name('cases.comments.index');
     Route::post('/cases/{case}/comments', [CaseCommentController::class, 'store'])->name('cases.comments.store');
 
     Route::get('/case-exports', [CaseExportController::class, 'index'])->name('case-exports.index');

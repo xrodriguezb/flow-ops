@@ -14,9 +14,19 @@ use App\Interfaces\Http\Controllers\Controller;
 use App\Interfaces\Http\Requests\Cases\CreateCaseCommentRequest;
 use App\Interfaces\Http\Resources\CaseCommentResource;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class CaseCommentController extends Controller
 {
+    public function index(CaseRecord $case): AnonymousResourceCollection
+    {
+        $this->authorize('view', $case);
+
+        $comments = $case->comments()->with('author')->oldest('created_at')->get();
+
+        return CaseCommentResource::collection($comments);
+    }
+
     public function store(CreateCaseCommentRequest $request, CaseRecord $case, AddCaseComment $handler): JsonResponse
     {
         $commentId = $handler->handle(new AddCaseCommentCommand(
