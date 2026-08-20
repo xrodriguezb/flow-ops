@@ -6,6 +6,7 @@ namespace App\Infrastructure\Providers;
 
 use App\Application\Cases\Contracts\CaseCommentWriter;
 use App\Application\Cases\Contracts\CaseEventPublisher;
+use App\Application\Cases\Contracts\CaseExportRepository;
 use App\Application\Cases\Contracts\CaseQueryService;
 use App\Application\Shared\Contracts\IdGenerator;
 use App\Application\Shared\Contracts\TransactionManager;
@@ -13,6 +14,7 @@ use App\Domain\Cases\Contracts\CaseRepository;
 use App\Infrastructure\Messaging\EloquentCaseEventPublisher;
 use App\Infrastructure\Persistence\EloquentTransactionManager;
 use App\Infrastructure\Persistence\Repositories\EloquentCaseCommentWriter;
+use App\Infrastructure\Persistence\Repositories\EloquentCaseExportRepository;
 use App\Infrastructure\Persistence\Repositories\EloquentCaseQueryService;
 use App\Infrastructure\Persistence\Repositories\EloquentCaseRepository;
 use App\Infrastructure\Persistence\StrIdGenerator;
@@ -33,5 +35,6 @@ final class DomainServiceProvider extends ServiceProvider
         $this->app->bind(TransactionManager::class, EloquentTransactionManager::class);
         $this->app->bind(IdGenerator::class, StrIdGenerator::class);
         $this->app->bind(CaseCommentWriter::class, EloquentCaseCommentWriter::class);
+        $this->app->bind(CaseExportRepository::class, EloquentCaseExportRepository::class);
     }
 }

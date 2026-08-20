@@ -31,9 +31,15 @@ final class EloquentCaseQueryService implements CaseQueryService
         return $record !== null ? $this->toDetail($record) : null;
     }
 
-    public function search(CaseFilters $filters): LengthAwarePaginatorContract
+    /**
+     * Shared filter builder used by both the paginated listing and the
+     * export job, which needs the same criteria without pagination.
+     *
+     * @return Builder<CaseRecord>
+     */
+    public static function queryMatching(CaseFilters $filters): Builder
     {
-        $query = CaseRecord::query()->with(['assignee']);
+        $query = CaseRecord::query();
 
         if ($filters->status !== null) {
             $query->where('status', $filters->status->value);
@@ -52,8 +58,15 @@ final class EloquentCaseQueryService implements CaseQueryService
         }
 
         if ($filters->slaState !== null) {
-            $this->applySlaStateFilter($query, $filters->slaState);
+            self::applySlaStateFilter($query, $filters->slaState);
         }
+
+        return $query;
+    }
+
+    public function search(CaseFilters $filters): LengthAwarePaginatorContract
+    {
+        $query = self::queryMatching($filters)->with(['assignee']);
 
         $this->applySort($query, $filters->sort);
 
@@ -86,7 +99,7 @@ final class EloquentCaseQueryService implements CaseQueryService
     /**
      * @param  Builder<CaseRecord>  $query
      */
-    private function applySlaStateFilter(Builder $query, CaseSlaState $state): void
+    private static function applySlaStateFilter(Builder $query, CaseSlaState $state): void
     {
         $openStatuses = ['pending_review', 'assigned', 'in_progress', 'escalated', 'reopened'];
 
