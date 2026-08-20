@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Infrastructure\Persistence\Eloquent;
 
 use Carbon\CarbonImmutable;
+use Database\Factories\CaseRecordFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -30,7 +32,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class CaseRecord extends Model
 {
-    use HasUuids;
+    /** @use HasFactory<CaseRecordFactory> */
+    use HasFactory, HasUuids;
 
     protected $table = 'cases';
 
@@ -50,6 +53,11 @@ class CaseRecord extends Model
             'created_at' => 'immutable_datetime',
             'updated_at' => 'immutable_datetime',
         ];
+    }
+
+    protected static function newFactory(): CaseRecordFactory
+    {
+        return CaseRecordFactory::new();
     }
 
     /**
