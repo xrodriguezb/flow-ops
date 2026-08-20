@@ -7,6 +7,9 @@ export function useAddCaseComment(id: MaybeRefOrGetter<string>) {
 
   return useMutation({
     mutationFn: (body: string) => casesApi.addComment(toValue(id), body),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['cases', toValue(id), 'activity'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['cases', toValue(id), 'activity'] })
+      queryClient.invalidateQueries({ queryKey: ['cases', toValue(id), 'comments'] })
+    },
   })
 }

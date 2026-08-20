@@ -64,6 +64,11 @@ export const casesApi = {
     return response.data.data
   },
 
+  async comments(id: string): Promise<CaseComment[]> {
+    const response = await httpClient.get<{ data: CaseComment[] }>(`/api/v1/cases/${id}/comments`)
+    return response.data.data
+  },
+
   async addComment(id: string, body: string): Promise<CaseComment> {
     const response = await httpClient.post<{ data: CaseComment }>(`/api/v1/cases/${id}/comments`, { body })
     return response.data.data
