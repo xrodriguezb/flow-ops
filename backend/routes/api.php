@@ -11,10 +11,12 @@ use App\Interfaces\Http\Controllers\Cases\ResolveCaseController;
 use App\Interfaces\Http\Controllers\Cases\StartCaseController;
 use App\Interfaces\Http\Controllers\CurrentUserController;
 use App\Interfaces\Http\Controllers\Exports\CaseExportController;
+use App\Interfaces\Http\Controllers\Users\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->prefix('v1')->name('api.v1.')->group(function (): void {
     Route::get('/me', CurrentUserController::class)->name('me');
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
 
     Route::get('/cases', [CaseController::class, 'index'])->name('cases.index');
     Route::post('/cases', [CaseController::class, 'store'])->name('cases.store');

@@ -10,6 +10,7 @@ use App\Infrastructure\Persistence\Eloquent\CaseRecord;
 use App\Infrastructure\Persistence\Eloquent\UserRecord;
 use App\Policies\CaseExportPolicy;
 use App\Policies\CasePolicy;
+use App\Policies\UserPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -31,6 +32,7 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::policy(CaseRecord::class, CasePolicy::class);
         Gate::policy(CaseExportRecord::class, CaseExportPolicy::class);
+        Gate::policy(UserRecord::class, UserPolicy::class);
 
         Gate::define('exportCases', function (UserRecord $user) {
             return in_array($user->role, [UserRole::Admin, UserRole::Manager], true);
