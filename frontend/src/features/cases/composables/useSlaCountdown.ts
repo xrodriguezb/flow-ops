@@ -3,10 +3,8 @@ import { formatDuration } from '@/shared/utils/duration'
 import type { CaseSlaState } from '@/features/cases/types'
 
 /**
- * The backend is the source of truth for whether SLA is on track, at
- * risk, breached, or met (state). This only recomputes the human
- * readable remaining/elapsed text client side, ticking against the
- * server supplied deadline, it never decides the state itself.
+ * The backend decides the SLA state. This only renders a countdown
+ * against the server-supplied deadline, it never computes state itself.
  */
 export function useSlaCountdown(dueAt: MaybeRefOrGetter<string>, state: MaybeRefOrGetter<CaseSlaState>) {
   const now = ref(Date.now())

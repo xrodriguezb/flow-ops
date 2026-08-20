@@ -13,10 +13,8 @@ use App\Domain\Cases\ValueObjects\CaseId;
 use Carbon\CarbonImmutable;
 
 /**
- * Runs on a schedule (see routes/console.php). Each case is breached in
- * its own transaction so one failure does not roll back the rest of the
- * batch, and a case already breached by a concurrent run is skipped
- * rather than treated as an error.
+ * Each case is breached in its own transaction, so one failure does not
+ * roll back the rest of the batch. A concurrent breach is skipped, not an error.
  */
 final class DetectSlaBreaches
 {

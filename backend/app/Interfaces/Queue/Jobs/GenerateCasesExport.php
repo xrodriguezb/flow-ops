@@ -22,10 +22,8 @@ use Illuminate\Support\Facades\Storage;
 use Throwable;
 
 /**
- * Runs on the exports queue so a large CSV never ties up the request
- * that asked for it. Failure is recorded on the export row itself
- * rather than only in the queue's failed_jobs table, so the requester
- * has somewhere to see what happened.
+ * Runs on the exports queue so a large CSV never blocks the request.
+ * Failure is recorded on the export row, not just in failed_jobs.
  */
 class GenerateCasesExport implements ShouldQueue
 {

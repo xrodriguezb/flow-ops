@@ -19,10 +19,8 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 /**
- * Maps every exception that can reach an API request into the same error
- * contract: {"error": {"code", "message", "details"}}. Domain and
- * Application exceptions never carry an HTTP status themselves, this is
- * the one place that decides what status each failure becomes.
+ * Maps every exception into one error contract: {"error": {"code",
+ * "message", "details"}}. Domain exceptions carry no HTTP status of their own.
  */
 final class ApiExceptionRenderer
 {

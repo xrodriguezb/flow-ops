@@ -9,10 +9,8 @@ use App\Domain\Cases\Enums\CaseSlaState;
 use Carbon\CarbonImmutable;
 
 /**
- * Owns every SLA calculation for a case. The deadline is fixed at creation
- * time from the priority's target hours and never moves, reassignment or
- * escalation do not extend it. A case only stops accumulating active SLA
- * time once it is Resolved or Closed (see CaseStatus::isOpen()).
+ * Deadline is fixed at creation and never moves. A case only stops
+ * accumulating active SLA time once it is Resolved or Closed.
  */
 final class CaseSla
 {

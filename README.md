@@ -19,7 +19,7 @@ on them.
 
 ## Technology stack
 
-Backend: PHP 8.3, Laravel 11, PostgreSQL 16, Redis 7, Sanctum, Horizon,
+Backend: PHP 8.4, Laravel 11, PostgreSQL 16, Redis 7, Sanctum, Horizon,
 Pest, PHPStan/Larastan, Pint.
 
 Frontend: Vue 3, TypeScript, Composition API with `<script setup>`, Vite,

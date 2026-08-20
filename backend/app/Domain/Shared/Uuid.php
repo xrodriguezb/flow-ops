@@ -7,9 +7,8 @@ namespace App\Domain\Shared;
 use InvalidArgumentException;
 
 /**
- * Base for identity value objects. Kept framework free: generation of new
- * identifiers happens in the Application or Infrastructure layer, the
- * Domain only validates and compares the string it is handed.
+ * Base for identity value objects. Generation happens outside the
+ * Domain, this only validates and compares the string it is handed.
  *
  * @phpstan-consistent-constructor
  */

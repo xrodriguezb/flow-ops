@@ -12,13 +12,8 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
 /**
- * The outbox processor. Domain code only ever writes a row to
- * outbox_messages inside the same transaction as the state change; this
- * command is the separate step that turns each unprocessed row into a
- * real queued job. Delivery here is at-least-once: a row is marked
- * processed once it has been handed to the queue, retries beyond that
- * point are the job's own responsibility (tries/backoff), not the
- * outbox's.
+ * Turns each unprocessed outbox row into a real queued job. Delivery is
+ * at-least-once: retries past dispatch are the job's own responsibility.
  */
 class ProcessOutboxMessages extends Command
 {

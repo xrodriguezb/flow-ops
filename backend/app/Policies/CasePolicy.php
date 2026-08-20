@@ -9,11 +9,8 @@ use App\Infrastructure\Persistence\Eloquent\CaseRecord;
 use App\Infrastructure\Persistence\Eloquent\UserRecord;
 
 /**
- * Authorization is a separate concern from the domain's own transition
- * rules. A closed case cannot be resolved regardless of who asks (Domain),
- * but only a manager or the assigned agent may attempt to resolve it at
- * all (this policy). Failing a domain rule and failing a policy check
- * produce different HTTP responses (422 vs 403).
+ * Who may attempt an action, separate from whether the domain allows it.
+ * A domain failure is a 422, a policy failure is a 403.
  */
 class CasePolicy
 {

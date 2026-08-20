@@ -25,10 +25,8 @@ use App\Domain\Shared\UserId;
 use Carbon\CarbonImmutable;
 
 /**
- * Aggregate root for an operational case. Every state change goes through
- * an explicit method, there is no public setter for status. Reassignment
- * (assignTo) is allowed on any open case except Reopened, which must go
- * through start() first, mirroring the flow of a fresh assignment.
+ * Every state change goes through an explicit method, no public setter
+ * for status. Reopened must go through start() before it can be reassigned.
  */
 final class OperationalCase
 {
