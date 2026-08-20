@@ -12,22 +12,26 @@ const router = createRouter({
     },
     {
       path: '/',
-      name: 'cases',
-      component: () => import('@/features/cases/views/CaseListView.vue'),
+      component: () => import('@/app/components/AppLayout.vue'),
       meta: { requiresAuth: true },
-    },
-    {
-      path: '/cases/:id',
-      name: 'case-detail',
-      component: () => import('@/features/cases/views/CaseDetailView.vue'),
-      meta: { requiresAuth: true },
-      props: true,
-    },
-    {
-      path: '/exports',
-      name: 'exports',
-      component: () => import('@/features/exports/views/ExportListView.vue'),
-      meta: { requiresAuth: true },
+      children: [
+        {
+          path: '',
+          name: 'cases',
+          component: () => import('@/features/cases/views/CaseListView.vue'),
+        },
+        {
+          path: 'cases/:id',
+          name: 'case-detail',
+          component: () => import('@/features/cases/views/CaseDetailView.vue'),
+          props: true,
+        },
+        {
+          path: 'exports',
+          name: 'exports',
+          component: () => import('@/features/exports/views/ExportListView.vue'),
+        },
+      ],
     },
     {
       path: '/forbidden',
