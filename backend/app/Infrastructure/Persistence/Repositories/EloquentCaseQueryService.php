@@ -70,6 +70,19 @@ final class EloquentCaseQueryService implements CaseQueryService
         );
     }
 
+    public function idsPastSlaDeadline(CarbonImmutable $asOf): array
+    {
+        $openStatuses = ['pending_review', 'assigned', 'in_progress', 'escalated', 'reopened'];
+
+        $ids = CaseRecord::query()
+            ->whereIn('status', $openStatuses)
+            ->whereNull('sla_breached_at')
+            ->where('sla_due_at', '<=', $asOf)
+            ->pluck('id');
+
+        return $ids->map(static fn (mixed $id): string => (string) $id)->values()->all();
+    }
+
     /**
      * @param  Builder<CaseRecord>  $query
      */

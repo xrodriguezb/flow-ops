@@ -8,6 +8,7 @@ use App\Application\Cases\DTOs\CaseDetail;
 use App\Application\Cases\DTOs\CaseFilters;
 use App\Application\Cases\DTOs\CaseListItem;
 use App\Domain\Cases\ValueObjects\CaseId;
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 /**
@@ -23,4 +24,12 @@ interface CaseQueryService
      * @return LengthAwarePaginator<int, CaseListItem>
      */
     public function search(CaseFilters $filters): LengthAwarePaginator;
+
+    /**
+     * Ids of open cases whose SLA deadline has passed but have not yet
+     * been flagged as breached. Used by the scheduled breach detection.
+     *
+     * @return list<string>
+     */
+    public function idsPastSlaDeadline(CarbonImmutable $asOf): array;
 }
