@@ -2,8 +2,10 @@
 
 use App\Infrastructure\Providers\DomainServiceProvider;
 use App\Providers\AppServiceProvider;
+use App\Providers\HorizonServiceProvider;
 
 return [
-    AppServiceProvider::class,
     DomainServiceProvider::class,
+    AppServiceProvider::class,
+    HorizonServiceProvider::class,
 ];
